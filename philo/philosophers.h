@@ -6,7 +6,7 @@
 /*   By: almighty <almighty@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 22:17:08 by almighty          #+#    #+#             */
-/*   Updated: 2026/02/04 09:47:51 by almighty         ###   ########.fr       */
+/*   Updated: 2026/02/04 10:23:06 by almighty         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,5 +53,9 @@ typedef struct s_philosopher
 	struct s_philosopher	*neighbour;
 	t_env					*env;
 }	t_philosopher;
+
+void	wait_fork_taken(t_philosopher *philosopher);
+void	take_fork(t_philosopher *philosopher);
+void	return_fork(t_philosopher *philosopher);
 
 #endif
