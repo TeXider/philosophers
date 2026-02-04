@@ -6,7 +6,7 @@
 /*   By: almighty <almighty@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 22:17:08 by almighty          #+#    #+#             */
-/*   Updated: 2026/02/04 10:23:06 by almighty         ###   ########.fr       */
+/*   Updated: 2026/02/04 10:51:24 by almighty         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,11 @@ typedef struct s_env
 {
 	struct s_philosopher	*first_philosopher;
 	size_t					philo_count;
-	long					time_to_eat;
-	long					time_to_sleep;
-	long					time_to_die;
+	time_t					time_to_eat;
+	time_t					time_to_sleep;
+	time_t					time_to_die;
 	size_t					max_meals;
-	long					start_timestamp;
+	time_t					start_timestamp;
 	pthread_mutex_t			start_mutex;
 	pthread_mutex_t			print_mutex;
 	pthread_mutex_t			end_of_simulation_mutex;
@@ -49,7 +49,7 @@ typedef struct s_philosopher
 	size_t					meals_count;
 	bool					has_eaten_all_meals;
 	pthread_mutex_t			last_meal_timestamp_mutex;
-	long					last_meal_timestamp;
+	time_t					last_meal_timestamp;
 	struct s_philosopher	*neighbour;
 	t_env					*env;
 }	t_philosopher;
