@@ -6,7 +6,7 @@
 /*   By: almighty <almighty@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 22:25:54 by almighty          #+#    #+#             */
-/*   Updated: 2026/02/04 10:01:42 by almighty         ###   ########.fr       */
+/*   Updated: 2026/02/04 10:40:33 by almighty         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,12 @@ static void	philo_eat(t_philosopher *philosopher)
 	}
 	return_fork(philosopher->neighbour);
 	return_fork(philosopher);
+}
+
+static void	wait_for_start(t_env *env)
+{
+	MLOCK(&env->start_mutex);
+	MUNLOCK(&env->start_mutex);
 }
 
 void	*philosophy(void *void_philosopher)
