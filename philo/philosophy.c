@@ -6,24 +6,24 @@
 /*   By: almighty <almighty@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 22:25:54 by almighty          #+#    #+#             */
-/*   Updated: 2026/02/04 09:50:01 by almighty         ###   ########.fr       */
+/*   Updated: 2026/02/04 10:01:42 by almighty         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-void	philo_sleep(t_philosopher *philosopher)
+static void	philo_sleep(t_philosopher *philosopher)
 {
 	print_state(philosopher, SLEEPING);
 	usleep(philosopher->env->time_to_sleep);
 }
 
-void	philo_think(t_philosopher *philosopher)
+static void	philo_think(t_philosopher *philosopher)
 {
 	print_state(philosopher, THINKING);
 }
 
-void	philo_eat(t_philosopher *philosopher)
+static void	philo_eat(t_philosopher *philosopher)
 {
 	take_fork(philosopher);
 	print_state(philosopher, TOOK_FORK);
