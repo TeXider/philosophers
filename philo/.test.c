@@ -6,7 +6,7 @@
 /*   By: almighty <almighty@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 11:40:42 by almighty          #+#    #+#             */
-/*   Updated: 2026/02/04 10:48:47 by almighty         ###   ########.fr       */
+/*   Updated: 2026/02/04 21:01:56 by almighty         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ typedef struct s_env
 	pthread_mutex_t			print_mutex;
 	pthread_mutex_t			end_of_simulation_mutex;
 	bool					end_of_simulation;
-	size_t					philo_count;
+	size_t					philos_count;
 }	t_env;
 
 typedef struct s_philosopher
@@ -124,7 +124,7 @@ void	*philosophy(void *void_philosopher)
 	wait_for_start(philosopher->env);
 	if (!(philosopher->id % 2))
 		wait_fork_taken(philosopher);
-	else if (philosopher->id == philosopher->env->philo_count)
+	else if (philosopher->id == philosopher->env->philos_count)
 		wait_fork_taken(philosopher->neighbour);
 	while (!is_end_of_simulation(philosopher->env))
 	{
@@ -200,7 +200,7 @@ int main(int argc, char **argv)
 	
 
 	(void) argc;
-	env.philo_count = atoi(argv[1]);
+	env.philos_count = atoi(argv[1]);
 	env.end_of_simulation = false;
 	env.time_to_die = atoi(argv[2]) * 1000;
 	env.time_to_eat = atoi(argv[3]) * 1000;
@@ -216,7 +216,7 @@ int main(int argc, char **argv)
 	if (init_philosopher(&env.first_philosopher, 1, &env))
 		return (1);
 	curr_philo = env.first_philosopher;
-	for (size_t i = 2; i <= env.philo_count; i++)
+	for (size_t i = 2; i <= env.philos_count; i++)
 	{
 		if (init_philosopher(&curr_philo->neighbour, i, &env))
 			return (1);
@@ -231,7 +231,7 @@ int main(int argc, char **argv)
 	{
 		if (curr_philo == env.first_philosopher)
 		{
-			if (total == env.philo_count)
+			if (total == env.philos_count)
 				return (1);
 			total = 0;
 		}
