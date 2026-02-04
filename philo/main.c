@@ -6,42 +6,38 @@
 /*   By: almighty <almighty@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 10:47:40 by almighty          #+#    #+#             */
-/*   Updated: 2026/02/04 12:04:17 by almighty         ###   ########.fr       */
+/*   Updated: 2026/02/04 21:28:54 by almighty         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-static bool	init_philosopher(t_philosopher **philo, int id, t_env *env)
+static void	check_on_philos(t_env *env)
 {
-	char	mutex_init_lvl;
+	t_philosopher	*curr_philo;
+	size_t			i;
 
-	*philo = malloc(sizeof(t_philosopher));
-	if (!*philo)
+	curr_philo = env->first_philosopher;
+	i = -1;
+	while (++i < env->philos_count)
 	{
-		throw_error("malloc()");
-		return (true);
+		if (is_dead(curr_philo))
+		{
+			MLOCK(&env->end_of_simulation_mutex);
+			env->end_of_simulation = true;
+			MUNLOCK(&env->end_of_simulation_mutex);
+		}
+		curr_philo = curr_philo->neighbour;
 	}
-	mutex_init_lvl = 0;
-	if (safe_mutex_init(&(*philo)->is_fork_taken_mutex, &mutex_init_lvl)
-		|| safe_mutex_init(&(*philo)->fork_mutex, &mutex_init_lvl)
-		|| safe_mutex_init(&(*philo)->last_meal_timestamp_mutex,
-			&mutex_init_lvl)
-		|| pthread_create(&(*philo)->thread, NULL, philosophy, *philo))
+	if (max_meals_eaten(env))
 	{
-		destroy_philo_mutexes(philo, mutex_init_lvl);
-		free(*philo);
-		*philo = NULL;
-		return (true);
+		MLOCK(&env->end_of_simulation_mutex);
+		env->end_of_simulation = true;
+		MUNLOCK(&env->end_of_simulation_mutex);
 	}
-	(*philo)->id = id;
-	(*philo)->is_fork_taken = false;
-	(*philo)->meals_count = 0;
-	(*philo)->env = env;
-	return (false);
 }
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
 	t_env	env;
 
@@ -55,7 +51,6 @@ int main(int argc, char **argv)
 	pthread_mutex_lock(&env.start_mutex);
 	if (init_philosophers(&env))
 	{
-		pthread_mutex_unlock(&env.start_mutex);
 		destroy_env_mutexes(&env, 4);
 		return (1);
 	}
