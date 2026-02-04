@@ -6,7 +6,7 @@
 /*   By: almighty <almighty@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 22:25:54 by almighty          #+#    #+#             */
-/*   Updated: 2026/02/04 12:04:51 by almighty         ###   ########.fr       */
+/*   Updated: 2026/02/04 21:06:02 by almighty         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,6 @@ static void	philo_sleep(t_philosopher *philo)
 {
 	print_state(philo, SLEEPING);
 	usleep(philo->env->time_to_sleep);
-}
-
-static void	philo_think(t_philosopher *philo)
-{
-	print_state(philo, THINKING);
 }
 
 static void	philo_eat(t_philosopher *philo)
@@ -47,6 +42,11 @@ static void	philo_eat(t_philosopher *philo)
 	return_fork(philo);
 }
 
+static void	philo_think(t_philosopher *philo)
+{
+	print_state(philo, THINKING);
+}
+
 void	*philosophy(void *void_philo)
 {
 	t_philosopher	*philo;
@@ -55,7 +55,7 @@ void	*philosophy(void *void_philo)
 	wait_for_start(philo->env);
 	if (!(philo->id % 2))
 		wait_fork_taken(philo);
-	else if (philo->id == philo->env->philo_count)
+	else if (philo->id == philo->env->philos_count)
 		wait_fork_taken(philo->neighbour);
 	update_last_meal(philo);
 	while (!is_end_of_simulation(philo->env))

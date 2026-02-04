@@ -6,7 +6,7 @@
 /*   By: almighty <almighty@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 22:17:08 by almighty          #+#    #+#             */
-/*   Updated: 2026/02/04 12:05:12 by almighty         ###   ########.fr       */
+/*   Updated: 2026/02/04 21:18:31 by almighty         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,17 @@
 # define EATING 2
 # define SLEEPING 3
 
+# define MALLOC_ERR 0
+# define MUTEX_ERR 1
+# define THREAD_ERR 2
+
 typedef struct s_env
 {
 	struct s_philosopher	*first_philosopher;
-	size_t					philo_count;
+	size_t					philos_count;
+	time_t					time_to_die;
 	time_t					time_to_eat;
 	time_t					time_to_sleep;
-	time_t					time_to_die;
 	size_t					max_meals;
 	pthread_mutex_t			have_eaten_max_meals_count_mutex;
 	size_t					have_eaten_max_meals_count;
@@ -56,11 +60,17 @@ typedef struct s_philosopher
 	t_env					*env;
 }	t_philosopher;
 
+bool	init_philosophers(t_env *env);
+bool	init_env(int argc, char **argv, t_env *env);
+
 void	*philosophy(void *void_philo);
 
 void	wait_fork_taken(t_philosopher *philosopher);
 void	take_fork(t_philosopher *philosopher);
 void	return_fork(t_philosopher *philosopher);
+
+bool	is_end_of_simulation(t_env *env);
+bool	is_dead(t_philosopher *philosopher);
 
 time_t	curr_timestamp(void);
 bool	safe_mutex_init(pthread_mutex_t *mutex, char *mutex_init_lvl);
